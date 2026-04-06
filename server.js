@@ -42,27 +42,6 @@ app.post("/usuarios", (req, res) => {
 });
 
 //PUT: ATUALIZAR UM USUARIO PELO ID
-
-// app.put("/usuario/:id", (res, req) => {
-//     const id = Number(req.params.id);
-//     const { nome, email} = req.body;
-
-//     if(!nome){
-//         return res.status(400).json({erro: "Nome obrigatorio"});
-//     }
-
-//     const usuario = usuarios.find(u => u.id === id);
-
-//     if(!usuario){
-//         return res.status(404).json({erro: "Usuario não encontrado"});
-//      }
-
-//   usuario.nome = nome;
-
-//   res.status(200).json(usuario);
-// });
-
-// PUT: atualizar um usuário pelo id
 app.put('/usuarios/:id', (req, res) => {
   const { id } = req.params;
   const { nome, email } = req.body;
@@ -72,7 +51,7 @@ app.put('/usuarios/:id', (req, res) => {
   res.json(usuarios[index]);  // Retorna o atualizado
 });
 
-// DELETE: remover um usuário pelo id
+// DELETE: Remover PELO ID
 
 app.delete('/usuarios/:id', (req, res) => {
   console.log('DELETE recebido!');  // Debug
